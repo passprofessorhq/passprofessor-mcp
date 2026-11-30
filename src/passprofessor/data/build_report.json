@@ -1,15 +1,33 @@
 {
- "products_total": 1267,
- "programs_with_page": 1242,
- "programs_with_facts": 131,
- "programs_with_weights": 40,
- "programs_with_practice_count": 1203,
- "programs_with_sample": 1255,
- "programs_with_sample_url": 1256,
- "sample_sets_total": 1255,
- "free_program_sample_sets": 0,
- "free_program_keys": [],
+ "products_total": 2875,
+ "programs_with_page": 2840,
+ "programs_with_facts": 161,
+ "programs_with_weights": 52,
+ "programs_with_practice_count": 2767,
+ "programs_with_sample": 2816,
+ "programs_with_sample_url": 2832,
+ "sample_sets_total": 2819,
+ "free_program_sample_sets": 3,
+ "free_program_keys": [
+  "palo-alto-pcnse",
+  "real-estate",
+  "washington-01-journeyman-electrician"
+ ],
  "excluded_sample_quizzes": [
+  {
+   "quiz_post_id": 45174,
+   "program": "real-estate",
+   "questions": 20,
+   "form": 20,
+   "reason": "duplicate sample key 'real-estate' \u2014 first set kept"
+  },
+  {
+   "quiz_post_id": 74523,
+   "program": "real-estate",
+   "questions": 20,
+   "form": 20,
+   "reason": "duplicate sample key 'real-estate' \u2014 first set kept"
+  },
   {
    "quiz_post_id": 403557,
    "program": "dmv",
@@ -618,12 +636,42 @@
    "questions": 12,
    "form": 12,
    "reason": "not a fixed-size sample set"
+  },
+  {
+   "quiz_post_id": 3471377,
+   "program": "texes-lote-spanish-ec-12",
+   "questions": 5,
+   "form": 0,
+   "reason": "not a fixed-size sample set"
+  },
+  {
+   "quiz_post_id": 3875909,
+   "program": "servsafe-allergens",
+   "questions": 5,
+   "form": 0,
+   "reason": "not a fixed-size sample set"
+  },
+  {
+   "quiz_post_id": 4018301,
+   "program": "alabama-precast-prestressed-concrete-contractor",
+   "questions": 5,
+   "form": 0,
+   "reason": "not a fixed-size sample set"
+  },
+  {
+   "quiz_post_id": 4817738,
+   "program": "oklahoma-hearing-aid-dealer-fitter",
+   "questions": 20,
+   "form": 20,
+   "reason": "duplicate sample key 'oklahoma-hearing-aid-dealer-fitter' \u2014 first set kept"
   }
  ],
  "attach_methods": {
-  "course_core": 136,
-  "program_meta": 1114,
-  "title_match": 5
+  "unlinked": 3,
+  "program_meta": 2674,
+  "title_match": 142
  },
- "refresh_note_2026_11_23": "Full weekly re-extract 2026-11-23 (Kevin-approved run of the standard WP Engine tools; extract probes identical to probes_2026-11-16, outputs written to the site-dir mcp_extract_out/ and deleted after download). Live at extract time: 1,267 published products, 1,267 courses, 8,463 published pages, 1,342 sample-meta quizzes. Rebuild: 1,267 programs; 1,255 with sample + sample URL attached (12 products have no qualifying sample set yet \u2014 several are launches parked in repair; the server reports their samples as unavailable, nothing invented); 1,203 with practice count; 131 with facts; 40 with weights; 87 quizzes excluded by the sampling fence, all as not-a-fixed-size-sample-set (free full practice exams etc.). Sampling fence UNCHANGED (FIXED_SAMPLE_SIZE=20, fixed set only, recorded form must match size). One parser robustness fix in build_data.py parse_page: prose commas before 'practice questions' (e.g. 'the curriculum, practice questions, and mock exams') produced a digit-less capture that crashed int() on 4 pages; the count search now takes the first digit-bearing match \u2014 identical output for every page that built before. Digital SAT practice_question_count remains page-derived (program page reads 50,000); the sat record's description field carries the Kevin-approved claim (2026-11-13); build_data.py does not emit description \u2014 re-applied after this build."
+ "surgical_update_2026_11_13": "Digital SAT description claim re-applied after the 2026-11-30 full refresh (build_data.py does not emit description): 'The largest Digital SAT question bank \u2014 50,000 original practice questions' (practice_question_count page-derived = 50000).",
+ "cna_claim_2026_11_30": "CNA largest-bank claim applied per Kevin's standing post-build rule (2026-11-30): cna record description = 'The full program holds 2867 practice questions for the CNA written exam, every one with a full explanation \u2014 more CNA specific practice questions than any other exam prep provider' (count taken from this build's own practice_question_count; claim wording is Kevin's verbatim 2026-11-27 placement copy).",
+ "refresh_note_2026_11_30": "Full weekly re-extract 2026-11-30 (standing Kevin approval for the standard WP Engine tools). Gateway was saturated fleet-wide at run start; extract ran on profile pp2 over a private mux master after patient retry. Live at extract time: 2,875 published products, 2,875 courses, 12,834 published pages, 2,912 sample-meta quizzes. Rebuild: 2,875 programs; 2,816 with sample + sample URL; 2,767 with practice count; 161 with facts; 52 with weights; sampling fence UNCHANGED (FIXED_SAMPLE_SIZE=20, fixed set only, recorded form must match size). SAT + CNA description claims re-applied post-build (build_data.py does not emit description)."
 }
