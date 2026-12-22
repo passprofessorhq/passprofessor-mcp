@@ -2,7 +2,7 @@
 """Build the PassProfessor MCP server data files from read-only live-site extracts.
 
 Inputs (same dir):  catalog_raw.json, pages_a.json, pages_b.json, samples_raw.json, courses_raw.json
-Outputs:            data/programs.json, data/samples.json, data/build_report.json
+Outputs:            data/programs.json, data/samples_*.json (shards), data/build_report.json
 
 Nothing is invented: every field traces to an extract. Missing data stays null
 and the server reports it as unavailable.
@@ -267,7 +267,32 @@ def main():
         "attach_methods": attach_methods,
     }
     (DATA / "programs.json").write_text(json.dumps({"programs": plist}, indent=1))
-    (DATA / "samples.json").write_text(json.dumps({"samples": samples}, indent=1))
+    # Samples ship in shards (samples_1.json, samples_2.json, ...): the monolithic
+    # samples.json crossed GitHub's 100 MB per-file push limit at the 2026-12-21
+    # refresh (137 MB), so build_data.py writes size-bounded shards instead and
+    # server.py merges every data/samples_*.json at load. Each shard stays
+    # under ~55 MB so future growth adds shards rather than breaking the push.
+    shard_files = []
+    shard, shard_bytes = {}, 2
+    def flush_shard():
+        if not shard:
+            return
+        name = f"samples_{len(shard_files) + 1}.json"
+        (DATA / name).write_text(json.dumps({"samples": shard}, indent=1))
+        shard_files.append(name)
+    for k in sorted(samples):
+        entry_bytes = len(json.dumps({k: samples[k]}, indent=1).encode())
+        if shard and shard_bytes + entry_bytes > 55_000_000:
+            flush_shard()
+            shard, shard_bytes = {}, 2
+        shard[k] = samples[k]
+        shard_bytes += entry_bytes
+    flush_shard()
+    stale = DATA / "samples.json"
+    if stale.exists():
+        stale.unlink()
+    report["samples_packaging"] = {"shards": shard_files,
+        "note": "server.py merges data/samples_*.json at load; monolithic samples.json retired 2026-12-21 (137 MB exceeded GitHub's 100 MB per-file push limit)"}
     (DATA / "build_report.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
 

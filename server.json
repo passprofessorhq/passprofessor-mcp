@@ -9,7 +9,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "1.0.5"
+      "version": "1.0.6"
     }
   ],
   "repository": {
@@ -17,6 +17,6 @@
     "url": "https://github.com/passprofessorhq/passprofessor-mcp"
   },
   "title": "PassProfessor",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "websiteUrl": "https://passprofessor.com"
 }

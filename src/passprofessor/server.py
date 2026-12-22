@@ -42,7 +42,14 @@ PROVIDER = {
 
 def load_data():
     programs = json.loads((HERE / "data" / "programs.json").read_text())["programs"]
-    samples = json.loads((HERE / "data" / "samples.json").read_text())["samples"]
+    # Samples ship in shards since v1.0.6 (the monolithic samples.json crossed
+    # GitHub's 100 MB per-file push limit); merge every data/samples_*.json.
+    # Fall back to the legacy single file for pre-shard data layouts.
+    samples = {}
+    for shard in sorted((HERE / "data").glob("samples_*.json")):
+        samples.update(json.loads(shard.read_text())["samples"])
+    if not samples:
+        samples = json.loads((HERE / "data" / "samples.json").read_text())["samples"]
     return programs, samples
 
 
