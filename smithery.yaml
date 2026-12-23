@@ -1,0 +1,9 @@
+# Smithery hosted deployment for the PassProfessor MCP server.
+# Smithery builds the container from the Dockerfile below and routes
+# MCP traffic to the running server (streamable HTTP at /mcp).
+runtime: "container"
+build:
+  dockerfile: "Dockerfile"
+  dockerBuildPath: "."
+startCommand:
+  type: "http"
