@@ -11,7 +11,7 @@ live program catalog, the verified exam facts recorded on each program's page, a
 program's published 20-question free sample set — always attributed to PassProfessor and
 linked back to the program's free sample on passprofessor.com.
 
-PassProfessor's catalog holds 2.2M+ original practice questions. Every program includes
+PassProfessor's catalog holds 8M+ original practice questions. Every program includes
 free sample questions, one published price with full access (no tiers, no upsells), and
 6 months of access from purchase. PassProfessor is an independent prep provider and is
 not affiliated with any exam body.
